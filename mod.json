@@ -1,0 +1,53 @@
+{
+	"geode": "5.0.0",
+	"gd": {
+		"win": "2.2081",
+		"android": "2.2081",
+		"mac": "2.2081",
+		"ios": "2.2081"
+	},
+	"id": "yourname.ai-deco",
+	"name": "AI Decorator",
+	"version": "v1.0.0",
+	"developer": "yourname",
+	"description": "Генерирует декорации или целый уровень в редакторе с помощью ИИ (бесплатные OpenAI-совместимые шлюзы).",
+	"settings": {
+		"provider": {
+			"type": "string",
+			"name": "Провайдер",
+			"description": "pollinations — без ключа и регистрации. Остальные требуют бесплатный ключ (без карты). custom — свой URL.",
+			"default": "pollinations",
+			"one-of": ["pollinations", "openrouter", "groq", "gemini", "cerebras", "custom"]
+		},
+		"api-key": {
+			"type": "string",
+			"name": "API-ключ",
+			"description": "Для pollinations можно оставить пустым.",
+			"default": ""
+		},
+		"model": {
+			"type": "string",
+			"name": "Модель (пусто = по умолчанию)",
+			"default": ""
+		},
+		"custom-url": {
+			"type": "string",
+			"name": "Свой URL (для provider=custom)",
+			"description": "Полный URL .../chat/completions",
+			"default": ""
+		},
+		"max-objects": {
+			"type": "int",
+			"name": "Макс. объектов за запрос",
+			"default": 250,
+			"min": 10,
+			"max": 2000
+		},
+		"palette": {
+			"type": "string",
+			"name": "Разрешённые ID объектов",
+			"description": "Через запятую. Модель может использовать только эти ID. Добавь свои декор-ID из редактора.",
+			"default": "1,2,3,4,5,6,7,8,39,103,88,89,98,35,36,67,84,140,141,12,13,47,111,660,745,1331,200,201,202,203"
+		}
+	}
+}
